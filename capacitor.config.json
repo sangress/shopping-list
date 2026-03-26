@@ -1,0 +1,13 @@
+{
+  "appId": "com.yourname.shoppinglist",
+  "appName": "Shopping List",
+  "webDir": "build",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "scheme": "ShoppingList",
+    "contentInset": "automatic"
+  }
+}

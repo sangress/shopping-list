@@ -1,0 +1,127 @@
+/* ─── Item Row ──────────────────────────────────────────────── */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.1s, opacity 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  /* Animate in */
+  animation: slideIn 0.22s ease both;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.item:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.pressing {
+  transform: scale(0.98);
+}
+
+/* Done state */
+.done {
+  opacity: 0.55;
+  border-color: transparent;
+}
+
+.done:hover {
+  border-color: var(--border);
+  opacity: 0.75;
+}
+
+/* ─── Custom Checkbox ───────────────────────────────────────── */
+.checkbox {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+  /* Reset button styles */
+  padding: 0;
+  outline: none;
+}
+
+.checkbox:active {
+  transform: scale(0.88);
+}
+
+.checkboxChecked {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px var(--accent-glow);
+}
+
+.checkIcon {
+  width: 12px;
+  height: 10px;
+  display: block;
+}
+
+/* ─── Label ─────────────────────────────────────────────────── */
+.label {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.4;
+  word-break: break-word;
+  transition: color 0.2s, text-decoration 0.2s;
+}
+
+.done .label {
+  text-decoration: line-through;
+  color: var(--done-text);
+}
+
+/* ─── Delete Button ─────────────────────────────────────────── */
+.deleteBtn {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.4rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  padding: 0;
+}
+
+.deleteBtn:hover,
+.deleteBtn:active {
+  background: rgba(240, 95, 127, 0.15);
+  color: var(--red);
+  transform: scale(0.95);
+}
