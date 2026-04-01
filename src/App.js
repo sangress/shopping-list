@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import ShoppingItem from './components/ShoppingItem';
+import useDragReorder from './hooks/useDragReorder';
 import styles from './App.module.css';
 
 // ─── Helpers ────────────────────────────────────────────────
@@ -28,9 +29,11 @@ function createItem(text) {
 
 // ─── App ────────────────────────────────────────────────────
 export default function App() {
-  const [items, setItems]     = useState(loadItems);
+  const [items, setItems]       = useState(loadItems);
   const [inputVal, setInputVal] = useState('');
-  const inputRef              = useRef(null);
+  const inputRef                = useRef(null);
+
+  const { getDragProps, dragOverId } = useDragReorder(items, setItems);
 
   // Persist to localStorage whenever items change
   useEffect(() => {
@@ -129,6 +132,8 @@ export default function App() {
                 item={item}
                 onToggle={handleToggle}
                 onDelete={handleDelete}
+                dragProps={getDragProps(item.id)}
+                isDragOver={dragOverId === item.id}
               />
             ))}
           </ul>

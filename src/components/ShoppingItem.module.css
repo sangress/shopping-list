@@ -3,16 +3,61 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 16px;
+  padding: 14px 16px;
   background: var(--surface);
   border: 1.5px solid var(--border);
   border-radius: var(--radius);
-  cursor: pointer;
-  transition: border-color 0.2s, background 0.2s, transform 0.1s, opacity 0.2s;
+  cursor: default;
+  transition: border-color 0.2s, background 0.2s, transform 0.12s, opacity 0.2s, box-shadow 0.2s;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   /* Animate in */
   animation: slideIn 0.22s ease both;
+}
+
+/* Drop target highlight */
+.dragOver {
+  border-color: var(--accent) !important;
+  background: var(--surface-2) !important;
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* Handle being grabbed */
+.pressing {
+  transform: scale(0.985);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+  border-color: var(--accent);
+  z-index: 10;
+  position: relative;
+}
+
+/* ─── Drag Handle ────────────────────────────────────────────── */
+.dragHandle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 36px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  cursor: grab;
+  opacity: 0.5;
+  transition: opacity 0.15s, color 0.15s;
+  touch-action: none; /* critical for touch drag */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dragHandle:hover,
+.dragHandle:active {
+  opacity: 1;
+  color: var(--accent-light);
+  cursor: grabbing;
+}
+
+.dragHandle svg {
+  width: 10px;
+  height: 16px;
+  pointer-events: none;
 }
 
 @keyframes slideIn {
@@ -24,15 +69,6 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-.item:hover {
-  border-color: var(--accent);
-  background: var(--surface-2);
-}
-
-.pressing {
-  transform: scale(0.98);
 }
 
 /* Done state */
